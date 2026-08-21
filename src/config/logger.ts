@@ -3,10 +3,17 @@ import path from "path";
 import fs from "fs";
 import { config } from "./env.js";
 
-// Ensure logs directory exists
+const isVercel = Boolean(process.env.VERCEL);
 const logDir = path.join(process.cwd(), "logs");
-if (!fs.existsSync(logDir)) {
-    fs.mkdirSync(logDir, { recursive: true });
+
+if (!isVercel) {
+    try {
+        if (!fs.existsSync(logDir)) {
+            fs.mkdirSync(logDir, { recursive: true });
+        }
+    } catch (e) {
+        // Fallback silently if directory creation fails on read-only environments
+    }
 }
 
 const levels = {
@@ -42,20 +49,25 @@ const consoleFormat = winston.format.combine(
     )
 );
 
-const transports = [
+const transports: winston.transport[] = [
     new winston.transports.Console({
         format: config.nodeEnv === "development" ? consoleFormat : format,
     }),
-    new winston.transports.File({
-        filename: path.join(logDir, "error.log"),
-        level: "error",
-        format,
-    }),
-    new winston.transports.File({
-        filename: path.join(logDir, "combined.log"),
-        format,
-    }),
 ];
+
+if (!isVercel && fs.existsSync(logDir)) {
+    transports.push(
+        new winston.transports.File({
+            filename: path.join(logDir, "error.log"),
+            level: "error",
+            format,
+        }),
+        new winston.transports.File({
+            filename: path.join(logDir, "combined.log"),
+            format,
+        })
+    );
+}
 
 export const logger = winston.createLogger({
     level: config.nodeEnv === "development" ? "debug" : "info",

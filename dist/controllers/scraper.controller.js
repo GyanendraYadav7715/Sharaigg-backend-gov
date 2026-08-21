@@ -3,6 +3,7 @@ import { scrapeAndSaveUrl } from "../services/detailScraper.service.js";
 export const scrapeWebsite = async (req, res) => {
     try {
         const data = await scrape();
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
         res.status(200).json({
             success: true,
             data,
@@ -29,9 +30,10 @@ export const scrapeByUrl = async (req, res) => {
             return;
         }
         const data = await scrapeAndSaveUrl(title, url, category);
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
         res.status(200).json({
             success: true,
-            message: "Data successfully scraped, updated with date, and saved to database",
+            message: "Data successfully scraped and updated with date",
             data,
         });
     }
