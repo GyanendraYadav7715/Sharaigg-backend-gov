@@ -6,12 +6,18 @@ import compression from "compression";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
+import path from "node:path";
 import { config } from "./config/env.js";
 import { logger, morganStream } from "./config/logger.js";
 import { swaggerUi, swaggerSpec } from "./config/swagger.js";
 import scraperRouter from "./routes/scraper.routes.js";
+import { renderSeenPage } from "./controllers/scraper.controller.js";
 
 const app = express();
+
+// View Engine Setup (EJS)
+app.set("view engine", "ejs");
+app.set("views", path.join(process.cwd(), "views"));
 
 // Security HTTP headers
 app.use(
@@ -70,7 +76,7 @@ app.get("/", (req: Request, res: Response) => {
 
     res.status(isHealthy ? 200 : 503).json({
         status: isHealthy ? "ok" : "degraded",
-        service: "Sharagg Government Notification & Quote Service",
+        service: "The Sharaigg Company - Government Notification & Universal Scraper Service",
         environment: config.nodeEnv,
         uptimeSeconds: Math.floor(process.uptime()),
         timestamp: new Date().toISOString(),
@@ -81,11 +87,23 @@ app.get("/", (req: Request, res: Response) => {
         memory,
         swaggerDocs: "/api-docs",
         endpoints: {
+            frontendView: "/seen",
+            universal: "/api/v1/universal",
+            home: "/api/v1/home",
+            latestJobs: "/api/v1/latest-jobs",
+            admitCards: "/api/v1/admit-card",
+            results: "/api/v1/result",
+            admissions: "/api/v1/admission",
+            syllabus: "/api/v1/syllabus",
+            answerKeys: "/api/v1/answer-key",
             scrapeAll: "/api/v1/all",
             scrapeByUrl: "/api/v1/scrape/url",
         },
     });
 });
+
+// High-Performance EJS Frontend Dashboard Route on /seen
+app.get("/seen", renderSeenPage);
 
 // API Routes
 app.use("/api", scraperRouter);

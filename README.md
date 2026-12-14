@@ -1,4 +1,4 @@
-# Sharagg Government Notification & Quote Service
+# The Sharaigg Company - Government Notification & Universal Scraper Service
 
 A production-grade microservice for scraping, processing, persisting, and serving Indian government notification updates (Latest Jobs, Admit Cards, Exam Results, Answer Keys, and Important Documents) via high-performance REST APIs.
 
@@ -161,15 +161,24 @@ docker-compose down
 
 ---
 
-### 3. Paginated Category APIs (Chunk Size: Max 10)
+### 3. High-Performance Scraper APIs & Universal Feed
 
-| Category | Endpoint | Query Parameters |
+| Endpoint | Method | Description |
 | :--- | :--- | :--- |
-| **All Notifications** | `GET /api/v1/notifications` | `page` (default 1), `limit` (max 10), `category`, `search` |
-| **Latest Jobs** | `GET /api/v1/jobs` | `page` (default 1), `limit` (max 10), `search` |
-| **Admit Cards** | `GET /api/v1/admit-cards` | `page` (default 1), `limit` (max 10), `search` |
-| **Results** | `GET /api/v1/results` | `page` (default 1), `limit` (max 10), `search` |
-| **Answer Keys** | `GET /api/v1/answer-keys` | `page` (default 1), `limit` (max 10), `search` |
+| `/api/v1/universal` | `GET` | **Universal API**: Serves all things at once (Home sections + 100+ items across each dedicated category) |
+| `/api/v1/home` | `GET` | Home Page feed: All 9 columns (Results, Admit Cards, Jobs, etc.) + top trending alerts |
+| `/api/v1/latest-jobs` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/latest-jobs/` (100+ jobs with `lastDate`) |
+| `/api/v1/admit-card` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/admit-card/` (100+ cards) |
+| `/api/v1/result` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/result/` (100+ results) |
+| `/api/v1/admission` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/admission/` |
+| `/api/v1/syllabus` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/syllabus/` |
+| `/api/v1/answer-key` | `GET` | Dedicated feed for `https://sarkariresult.com.cm/answer-key/` |
+| `/api/v1/all` | `GET` | Backwards compatible scraper (defaults to Universal API; pass `?mode=home` for home only) |
+| `/api/v1/scrape/url` | `GET / POST` | Deep detail scraper for any post URL (extracts tables, dates, fees, age limit, links, and upserts to MongoDB) |
+
+*Query Parameters*:
+- `?refresh=true` or `?force=true`: Invalidate cache and fetch fresh live data.
+- Headers returned include `X-Cache: HIT | MISS` and HTTP `Cache-Control`.
 
 ---
 

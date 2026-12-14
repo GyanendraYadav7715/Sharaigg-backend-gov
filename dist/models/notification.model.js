@@ -15,7 +15,16 @@ const NotificationSchema = new Schema({
     category: {
         type: String,
         required: true,
-        enum: ["job", "admit-card", "result", "answer-key"],
+        enum: [
+            "job",
+            "admit-card",
+            "result",
+            "answer-key",
+            "admission",
+            "syllabus",
+            "document",
+            "other",
+        ],
         index: true,
     },
     postDate: {

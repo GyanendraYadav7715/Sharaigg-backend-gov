@@ -1,13 +1,104 @@
-import { scrape } from "../services/scraper.service.js";
+import { scrapeUniversal, scrapeHomePage, scrapeCategoryPage, } from "../services/scraper.service.js";
 import { scrapeAndSaveUrl } from "../services/detailScraper.service.js";
-export const scrapeWebsite = async (req, res) => {
+import { config } from "../config/env.js";
+/**
+ * Universal API Endpoint: Serves Home Page + all 6 dedicated category listings at once.
+ * Route: GET /api/v1/universal
+ */
+export const getUniversalFeed = async (req, res) => {
     try {
-        const data = await scrape();
+        const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+        const result = await scrapeUniversal(forceRefresh);
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+        res.setHeader("X-Cache", result.cached ? "HIT" : "MISS");
+        res.status(200).json(result);
+    }
+    catch (err) {
+        console.error("Error in getUniversalFeed:", err);
+        res.status(500).json({
+            success: false,
+            error: err.message || "Failed to fetch universal data feed",
+        });
+    }
+};
+/**
+ * Home Page API Endpoint: Serves all 9 sections + trending items from the home page.
+ * Route: GET /api/v1/home
+ */
+export const getHomeFeed = async (req, res) => {
+    try {
+        const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+        const data = await scrapeHomePage(forceRefresh);
         res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
         res.status(200).json({
             success: true,
+            source: "https://sarkariresult.com.cm/",
+            timestamp: new Date().toISOString(),
             data,
         });
+    }
+    catch (err) {
+        console.error("Error in getHomeFeed:", err);
+        res.status(500).json({
+            success: false,
+            error: err.message || "Failed to fetch home page feed",
+        });
+    }
+};
+/**
+ * Controller helper to serve any single dedicated category feed
+ */
+const handleCategoryRequest = async (categoryKey, req, res) => {
+    try {
+        const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+        const data = await scrapeCategoryPage(categoryKey, forceRefresh);
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+        res.status(200).json({
+            success: true,
+            category: categoryKey,
+            count: data.length,
+            timestamp: new Date().toISOString(),
+            data,
+        });
+    }
+    catch (err) {
+        console.error(`Error in handleCategoryRequest (${categoryKey}):`, err);
+        res.status(500).json({
+            success: false,
+            category: categoryKey,
+            error: err.message || `Failed to fetch ${categoryKey} category`,
+        });
+    }
+};
+export const getLatestJobs = (req, res) => handleCategoryRequest("latestJobs", req, res);
+export const getAdmitCards = (req, res) => handleCategoryRequest("admitCards", req, res);
+export const getResults = (req, res) => handleCategoryRequest("results", req, res);
+export const getAdmissions = (req, res) => handleCategoryRequest("admissions", req, res);
+export const getSyllabus = (req, res) => handleCategoryRequest("syllabus", req, res);
+export const getAnswerKeys = (req, res) => handleCategoryRequest("answerKeys", req, res);
+/**
+ * Backwards compatibility route: GET /api/v1/all
+ * If mode=home, returns home feed.
+ * Default: Returns Universal feed serving all sections at once.
+ */
+export const scrapeWebsite = async (req, res) => {
+    try {
+        const mode = req.query.mode?.toLowerCase();
+        const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+        if (mode === "home") {
+            const data = await scrapeHomePage(forceRefresh);
+            res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+            res.status(200).json({
+                success: true,
+                data,
+            });
+            return;
+        }
+        // Default: Universal feed
+        const result = await scrapeUniversal(forceRefresh);
+        res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+        res.setHeader("X-Cache", result.cached ? "HIT" : "MISS");
+        res.status(200).json(result);
     }
     catch (err) {
         console.error("Error during scraping:", err);
@@ -17,11 +108,17 @@ export const scrapeWebsite = async (req, res) => {
         });
     }
 };
+/**
+ * Web scraping by URL endpoint (accepts title, url, category in body / query params)
+ * Route: GET /api/v1/scrape/url, POST /api/v1/scrape/url
+ */
 export const scrapeByUrl = async (req, res) => {
     try {
         const title = req.body?.title || req.query?.title || "";
         const url = req.body?.url || req.query?.url || "";
-        const category = (req.body?.category || req.query?.category || "job");
+        const category = (req.body?.category ||
+            req.query?.category ||
+            "job");
         if (!url) {
             res.status(400).json({
                 success: false,
@@ -43,6 +140,48 @@ export const scrapeByUrl = async (req, res) => {
             success: false,
             error: err.message || "Failed to scrape URL",
         });
+    }
+};
+/**
+ * Modern High-Performance EJS UI Renderer
+ * Route: GET /seen
+ */
+export const renderSeenPage = async (req, res) => {
+    try {
+        const forceRefresh = req.query.refresh === "true" || req.query.force === "true";
+        const universalData = await scrapeUniversal(forceRefresh);
+        const host = req.get("host") || `localhost:${config.port}`;
+        const protocol = req.protocol || "http";
+        const baseUrl = `${protocol}://${host}`;
+        res.render("seen", {
+            data: universalData,
+            baseUrl,
+            activeTab: req.query.tab || "universal",
+            query: req.query,
+        });
+    }
+    catch (err) {
+        console.error("Error rendering /seen view:", err);
+        res.status(500).send(`
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Server Error - GovResult Hub</title>
+                <script src="https://cdn.tailwindcss.com"></script>
+            </head>
+            <body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6">
+                <div class="max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center shadow-2xl">
+                    <div class="w-16 h-16 bg-red-500/10 text-red-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">!</div>
+                    <h1 class="text-2xl font-bold mb-2">Service Momentarily Busy</h1>
+                    <p class="text-slate-400 text-sm mb-6">${err.message || "Failed to load live notification feeds."}</p>
+                    <a href="/seen?refresh=true" class="inline-block px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl transition">
+                        Retry with Live Fetch
+                    </a>
+                </div>
+            </body>
+            </html>
+        `);
     }
 };
 //# sourceMappingURL=scraper.controller.js.map

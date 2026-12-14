@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Sharaigg Company - Universal Government Notifications & API Hub</title>
+    
+    <!-- Design System Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rozha+One&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS with Custom Palette -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        surface: {
+                            950: '#070a12',
+                            900: '#0f172a',
+                            850: '#131d33',
+                            800: '#1e293b',
+                            750: '#283548',
+                            700: '#334155',
+                            600: '#475569',
+                            200: '#e2e8f0',
+                            100: '#f1f5f9',
+                            50: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Smooth transitions for theme switching */
+        *, *::before, *::after {
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .light ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        .tab-btn.active {
+            background: #4f46e5 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 20px -2px rgba(79, 70, 229, 0.4);
+            border-color: #6366f1 !important;
+        }
+
+        /* Glass Panel */
+        .glass-panel {
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Ambient Gradient Backdrops -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    <div class="fixed top-1/3 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+
+    <!-- 1. Top Global Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-surface-950/85 backdrop-blur-md border-b border-slate-200 dark:border-surface-800 shadow-sm dark:shadow-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo: The Sharaigg Company -->
+            <div class="flex items-center gap-3">
+                <a href="/seen" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition duration-300">
+                        <i class="fa-solid fa-crown text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition" data-i18n="brand_name">
+                                The Sharaigg Company
+                            </span>
+                            <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/30">
+                                v2.0 Live
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block" data-i18n="brand_subtitle">
+                            Official Government Career & Universal Scraper Platform
+                        </p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Global Real-Time Search Bar -->
+            <div class="flex-1 max-w-md hidden md:block relative">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                    </span>
+                    <input 
+                        type="text" 
+                        id="globalSearchInput"
+                        placeholder="Search jobs, results, admit cards, or exams (e.g. RRB, BPSC, TGT)..." 
+                        data-i18n-placeholder="search_placeholder"
+                        class="w-full pl-10 pr-24 py-2.5 rounded-xl bg-slate-100 dark:bg-surface-900 border border-slate-300 dark:border-surface-700/80 text-sm text-slate-900 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition"
+                    />
+                    <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5 pointer-events-none">
+                        <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-surface-800 border border-slate-300 dark:border-surface-700 rounded shadow-sm">Ctrl</kbd>
+                        <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-surface-800 border border-slate-300 dark:border-surface-700 rounded shadow-sm">K</kbd>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Controls: Language Toggle, Theme Toggle, Live Refresh, API Guide -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                
+                <!-- Dual Language Mode Toggle (English <-> Hindi) -->
+                <button 
+                    onclick="toggleLanguage()" 
+                    id="langToggleBtn"
+                    title="Toggle Language: English / हिन्दी"
+                    class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-surface-900 hover:bg-slate-200 dark:hover:bg-surface-800 border border-slate-300 dark:border-surface-700/80 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition active:scale-95 shadow-sm"
+                >
+                    <i class="fa-solid fa-language text-brand-500 text-sm"></i>
+                    <span id="langLabel">EN | हिन्दी</span>
+                </button>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button 
+                    onclick="toggleTheme()" 
+                    id="themeToggleBtn"
+                    title="Toggle Theme: Dark / Light"
+                    class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-surface-900 hover:bg-slate-200 dark:hover:bg-surface-800 border border-slate-300 dark:border-surface-700/80 text-slate-700 dark:text-slate-200 flex items-center justify-center transition active:scale-95 shadow-sm"
+                >
+                    <i id="themeIcon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
+                </button>
+
+                <!-- Force Live Scrape Refresh Button -->
+                <a 
+                    href="/seen?refresh=true" 
+                    id="refreshBtn"
+                    title="Bypass in-memory cache and fetch live updates"
+                    class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-surface-900 hover:bg-slate-200 dark:hover:bg-surface-800 border border-slate-300 dark:border-surface-700/80 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 dark:hover:text-white flex items-center gap-2 transition active:scale-95 shadow-sm"
+                >
+                    <i class="fa-solid fa-arrows-rotate text-brand-500" id="refreshIcon"></i>
+                    <span class="hidden sm:inline" data-i18n="live_refresh">Live Refresh</span>
+                </a>
+
+                <!-- 3rd Party API Integration Guide Pill -->
+                <button 
+                    onclick="switchTab('api')"
+                    class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-bold text-white flex items-center gap-2 transition shadow-lg shadow-brand-500/25 active:scale-95"
+                >
+                    <i class="fa-solid fa-plug text-indigo-200"></i>
+                    <span data-i18n="api_guide_btn">3rd Party API</span>
+                </button>
+
+                <!-- Swagger Documentation Link -->
+                <a 
+                    href="/api-docs" 
+                    target="_blank"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-surface-900 hover:bg-slate-200 dark:hover:bg-surface-800 border border-slate-300 dark:border-surface-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-sm transition"
+                    title="Interactive OpenAPI / Swagger Documentation"
+                >
+                    <i class="fa-solid fa-book-open"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar (Visible on small screens) -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                </span>
+                <input 
+                    type="text" 
+                    id="mobileSearchInput"
+                    placeholder="Search 400+ notifications..." 
+                    data-i18n-placeholder="search_placeholder_mobile"
+                    class="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-100 dark:bg-surface-900 border border-slate-300 dark:border-surface-700 text-xs text-slate-900 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-brand-500"
+                />
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- 2. Hero Header & Real-Time Sync Status -->
+        <section class="relative rounded-3xl p-6 sm:p-8 bg-white dark:bg-gradient-to-br dark:from-surface-900 dark:via-surface-850 dark:to-surface-900 border border-slate-200 dark:border-surface-800 shadow-xl dark:shadow-2xl overflow-hidden">
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span data-i18n="active_feeds_live"><%= data.summary.totalItemsCount %>+ Active Notifications Live</span>
+                        <span class="text-slate-400 dark:text-slate-500">•</span>
+                        <span><span data-i18n="last_synced">Last Synced:</span> <%= new Date(data.timestamp).toLocaleTimeString() %></span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold font-display tracking-tight text-slate-900 dark:text-white" data-i18n="hero_title">
+                        The Sharaigg Company - Government Career Hub
+                    </h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl leading-relaxed" data-i18n="hero_desc">
+                        Official centralized feed for Latest Jobs, Exam Results, Admit Cards, Answer Keys, Admissions, and Syllabus from verified government recruitment portals.
+                    </p>
+                </div>
+
+                <!-- Quick Action Hub -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-surface-800/80 border border-slate-200 dark:border-surface-700/80 text-center shadow-sm">
+                        <div class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400" data-i18n="total_items">Total Items</div>
+                        <div class="text-2xl font-bold font-display text-slate-900 dark:text-white"><%= data.summary.totalItemsCount %></div>
+                    </div>
+                    <div class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-surface-800/80 border border-slate-200 dark:border-surface-700/80 text-center shadow-sm">
+                        <div class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400" data-i18n="categories">Categories</div>
+                        <div class="text-2xl font-bold font-display text-brand-600 dark:text-brand-400"><%= Object.keys(data.categories).length %></div>
+                    </div>
+                    <div class="px-4 py-3 rounded-2xl bg-slate-50 dark:bg-surface-800/80 border border-slate-200 dark:border-surface-700/80 text-center shadow-sm">
+                        <div class="text-[11px] uppercase font-semibold text-slate-500 dark:text-slate-400" data-i18n="cache_state">Cache State</div>
+                        <div class="text-2xl font-bold font-display <%= data.cached ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' %>">
+                            <%= data.cached ? 'HIT (<3ms)' : 'FRESH' %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric Quick-Pills Bar (Color Psychology in Practice) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-6 mt-6 border-t border-slate-200 dark:border-surface-800">
+                
+                <!-- Jobs (Conveys Stability & Progress - Indigo/Blue) -->
+                <div onclick="switchTab('jobs')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-brand-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_jobs">Latest Jobs</span>
+                        <i class="fa-solid fa-briefcase text-brand-600 dark:text-brand-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-300 transition">
+                        <%= data.summary.categoryCounts.latestJobs %>
+                    </div>
+                </div>
+
+                <!-- Results (Conveys Achievement - Emerald/Green) -->
+                <div onclick="switchTab('results')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-emerald-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_results">Exam Results</span>
+                        <i class="fa-solid fa-trophy text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition">
+                        <%= data.summary.categoryCounts.results %>
+                    </div>
+                </div>
+
+                <!-- Admit Cards (Conveys Preparation & Action - Cyan) -->
+                <div onclick="switchTab('admitCards')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-cyan-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_admit">Admit Cards</span>
+                        <i class="fa-solid fa-id-card text-cyan-600 dark:text-cyan-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition">
+                        <%= data.summary.categoryCounts.admitCards %>
+                    </div>
+                </div>
+
+                <!-- Answer Keys (Conveys Accuracy - Purple) -->
+                <div onclick="switchTab('answerKeys')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-purple-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_answer">Answer Keys</span>
+                        <i class="fa-solid fa-key text-purple-600 dark:text-purple-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition">
+                        <%= data.summary.categoryCounts.answerKeys %>
+                    </div>
+                </div>
+
+                <!-- Admissions (Conveys Opportunity - Amber) -->
+                <div onclick="switchTab('admissions')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-amber-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_admissions">Admissions</span>
+                        <i class="fa-solid fa-graduation-cap text-amber-600 dark:text-amber-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300 transition">
+                        <%= data.summary.categoryCounts.admissions %>
+                    </div>
+                </div>
+
+                <!-- Syllabus (Conveys Guidance - Rose) -->
+                <div onclick="switchTab('syllabus')" class="cursor-pointer p-3.5 rounded-2xl bg-slate-50 dark:bg-surface-900/90 hover:bg-slate-100 dark:hover:bg-surface-800 border border-slate-200 dark:border-surface-800 hover:border-rose-500/50 transition group shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1">
+                        <span data-i18n="tab_syllabus">Syllabus</span>
+                        <i class="fa-solid fa-book text-rose-600 dark:text-rose-400 group-hover:scale-110 transition"></i>
+                    </div>
+                    <div class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-300 transition">
+                        <%= data.summary.categoryCounts.syllabus %>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. Urgent Trending Alerts Strip -->
+        <% if (data.home && data.home.trending && data.home.trending.length > 0) { %>
+        <section class="rounded-2xl p-4 bg-gradient-to-r from-brand-50 to-indigo-50 dark:from-brand-900/40 dark:via-surface-900 dark:to-surface-900 border border-brand-200 dark:border-brand-500/25">
+            <div class="flex items-center gap-3 mb-3">
+                <span class="flex h-2.5 w-2.5 relative">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                </span>
+                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400" data-i18n="trending_banner">
+                    Trending Vacancies & Hot Updates
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-3 overflow-x-auto pb-2 scrollbar-none">
+                <% data.home.trending.forEach(item => { %>
+                    <div class="flex-shrink-0 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-surface-800/90 hover:bg-slate-50 dark:hover:bg-surface-750 border border-slate-200 dark:border-surface-700/80 transition hover:border-brand-500/40 group shadow-sm">
+                        <i class="fa-solid fa-fire text-amber-500 text-xs"></i>
+                        <span class="text-xs font-medium text-slate-800 dark:text-slate-200 group-hover:text-brand-600 dark:group-hover:text-white transition"><%= item.title %></span>
+                        <button 
+                            onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" 
+                            class="ml-1 px-2 py-0.5 text-[10px] font-semibold bg-brand-500/10 hover:bg-brand-600 text-brand-600 dark:text-brand-300 hover:text-white rounded transition"
+                            data-i18n="quick_inspect"
+                        >
+                            Inspect
+                        </button>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+        <% } %>
+
+        <!-- 4. Interactive Navigation Tabs -->
+        <nav class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 dark:border-surface-800">
+            <button onclick="switchTab('universal')" id="tab-universal" class="tab-btn active px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-layer-group"></i>
+                <span data-i18n="tab_universal">Universal Feed</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/20"><%= data.summary.totalItemsCount %></span>
+            </button>
+
+            <button onclick="switchTab('jobs')" id="tab-jobs" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-briefcase"></i>
+                <span data-i18n="tab_jobs">Latest Jobs</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.latestJobs %></span>
+            </button>
+
+            <button onclick="switchTab('results')" id="tab-results" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-trophy"></i>
+                <span data-i18n="tab_results">Results</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.results %></span>
+            </button>
+
+            <button onclick="switchTab('admitCards')" id="tab-admitCards" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-id-card"></i>
+                <span data-i18n="tab_admit">Admit Cards</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.admitCards %></span>
+            </button>
+
+            <button onclick="switchTab('answerKeys')" id="tab-answerKeys" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-key"></i>
+                <span data-i18n="tab_answer">Answer Keys</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.answerKeys %></span>
+            </button>
+
+            <button onclick="switchTab('admissions')" id="tab-admissions" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span data-i18n="tab_admissions">Admissions</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.admissions %></span>
+            </button>
+
+            <button onclick="switchTab('syllabus')" id="tab-syllabus" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-book"></i>
+                <span data-i18n="tab_syllabus">Syllabus</span>
+                <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-200 dark:bg-surface-700 text-slate-700 dark:text-slate-300"><%= data.summary.categoryCounts.syllabus %></span>
+            </button>
+
+            <button onclick="switchTab('api')" id="tab-api" class="tab-btn px-4 py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 hover:bg-slate-100 dark:hover:bg-surface-850 border border-transparent transition flex items-center gap-2 whitespace-nowrap ml-auto">
+                <i class="fa-solid fa-code"></i>
+                <span data-i18n="api_guide_tab">3rd Party API Guide</span>
+            </button>
+        </nav>
+
+        <!-- 5. Search Feedback Bar (Shown when filtering) -->
+        <div id="searchFeedbackBar" class="hidden items-center justify-between px-4 py-2.5 rounded-xl bg-white dark:bg-surface-900 border border-slate-200 dark:border-surface-800 text-xs text-slate-700 dark:text-slate-300 shadow-sm">
+            <div>
+                <span data-i18n="showing_matches">Showing results matching:</span> "<span id="activeSearchQuery" class="font-bold text-brand-600 dark:text-brand-400"></span>" (<span id="searchResultsCount" class="font-semibold text-slate-900 dark:text-white">0</span> <span data-i18n="matches">matches</span>)
+            </div>
+            <button onclick="clearSearch()" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold" data-i18n="clear_search">Clear Search</button>
+        </div>
+
+        <!-- 6. TAB CONTENT PANELS -->
+
+        <!-- TAB 1: UNIVERSAL VIEW (Home Highlights + All Deep Feeds) -->
+        <section id="panel-universal" class="tab-panel space-y-8">
+            
+            <!-- Home 9-Column Highlight Section -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white" data-i18n="homepage_overview">Homepage Overview</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="homepage_desc">Official section breakdown directly scraped from root portal</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Home Latest Jobs Column -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-surface-900/90 border border-slate-200 dark:border-surface-800 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-surface-800">
+                            <span class="font-semibold text-sm text-brand-600 dark:text-brand-400 flex items-center gap-2">
+                                <i class="fa-solid fa-briefcase"></i> <span data-i18n="tab_jobs">Latest Jobs</span> (<%= data.home.latestJobs.length %>)
+                            </span>
+                            <button onclick="switchTab('jobs')" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-i18n="view_all">View All (100) &rarr;</button>
+                        </div>
+                        <ul class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            <% data.home.latestJobs.slice(0, 8).forEach(item => { %>
+                                <li class="text-xs text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-300 transition flex items-start gap-2">
+                                    <span class="text-brand-500 mt-0.5">•</span>
+                                    <a href="<%= item.url %>" target="_blank" class="hover:underline flex-1"><%= item.title %></a>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    </div>
+
+                    <!-- Home Results Column -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-surface-900/90 border border-slate-200 dark:border-surface-800 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-surface-800">
+                            <span class="font-semibold text-sm text-emerald-600 dark:text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy"></i> <span data-i18n="tab_results">Results</span> (<%= data.home.results.length %>)
+                            </span>
+                            <button onclick="switchTab('results')" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-i18n="view_all">View All (100) &rarr;</button>
+                        </div>
+                        <ul class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            <% data.home.results.slice(0, 8).forEach(item => { %>
+                                <li class="text-xs text-slate-700 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-300 transition flex items-start gap-2">
+                                    <span class="text-emerald-500 mt-0.5">•</span>
+                                    <a href="<%= item.url %>" target="_blank" class="hover:underline flex-1"><%= item.title %></a>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    </div>
+
+                    <!-- Home Admit Cards Column -->
+                    <div class="rounded-2xl p-5 bg-white dark:bg-surface-900/90 border border-slate-200 dark:border-surface-800 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-surface-800">
+                            <span class="font-semibold text-sm text-cyan-600 dark:text-cyan-400 flex items-center gap-2">
+                                <i class="fa-solid fa-id-card"></i> <span data-i18n="tab_admit">Admit Cards</span> (<%= data.home.admitCards.length %>)
+                            </span>
+                            <button onclick="switchTab('admitCards')" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white" data-i18n="view_all">View All (100) &rarr;</button>
+                        </div>
+                        <ul class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+                            <% data.home.admitCards.slice(0, 8).forEach(item => { %>
+                                <li class="text-xs text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-300 transition flex items-start gap-2">
+                                    <span class="text-cyan-500 mt-0.5">•</span>
+                                    <a href="<%= item.url %>" target="_blank" class="hover:underline flex-1"><%= item.title %></a>
+                                </li>
+                            <% }); %>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Deep Dedicated Feed Quick Cards -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white" data-i18n="deep_listings_title">Full Deep Listings (100+ items each)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="deep_listings_desc">Scraped from dedicated category pages with parsed Last Dates</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="universalCardsGrid">
+                    <% data.categories.latestJobs.slice(0, 18).forEach(item => { %>
+                        <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                             data-title="<%= item.title.toLowerCase() %>" 
+                             data-category="latest-jobs" 
+                             data-date="<%= (item.lastDate || '').toLowerCase() %>">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/25" data-i18n="badge_job">
+                                        Latest Job
+                                    </span>
+                                    <% if (item.lastDate) { %>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/25 flex items-center gap-1">
+                                            <i class="fa-regular fa-clock"></i> <%= item.lastDate %>
+                                        </span>
+                                    <% } %>
+                                </div>
+                                <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-300 transition leading-snug">
+                                    <%= item.title %>
+                                </h3>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                                <button 
+                                    onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" 
+                                    class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1.5 transition"
+                                >
+                                    <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                                </button>
+                                <a 
+                                    href="<%= item.url %>" 
+                                    target="_blank" 
+                                    class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition"
+                                >
+                                    <span data-i18n="apply">Apply</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LATEST JOBS (100 Items with Last Date) -->
+        <section id="panel-jobs" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_jobs">Latest Jobs</span> (<%= data.categories.latestJobs.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-brand-600 dark:text-brand-300 font-mono">https://sarkariresult.com.cm/latest-jobs/</code></p>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">100 Active Openings</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="jobsGrid">
+                <% data.categories.latestJobs.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-brand-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>" 
+                         data-category="jobs" 
+                         data-date="<%= (item.lastDate || '').toLowerCase() %>">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-brand-500/10 text-brand-600 dark:text-brand-300 border border-brand-500/25" data-i18n="badge_job">
+                                    Latest Job
+                                </span>
+                                <% if (item.lastDate) { %>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/25 flex items-center gap-1">
+                                        <i class="fa-regular fa-clock"></i> <%= item.lastDate %>
+                                    </span>
+                                <% } %>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-brand-600 dark:group-hover:text-brand-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button 
+                                onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" 
+                                class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1.5 transition"
+                            >
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a 
+                                href="<%= item.url %>" 
+                                target="_blank" 
+                                class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition"
+                            >
+                                <span data-i18n="apply">Apply</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 3: EXAM RESULTS (100 Items) -->
+        <section id="panel-results" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_results">Exam Results</span> (<%= data.categories.results.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-emerald-600 dark:text-emerald-300 font-mono">https://sarkariresult.com.cm/result/</code></p>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">100 Declared Results</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="resultsGrid">
+                <% data.categories.results.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-emerald-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>" 
+                         data-category="results">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/25" data-i18n="badge_result">
+                                    Declared Result
+                                </span>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button 
+                                onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" 
+                                class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1.5 transition"
+                            >
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a 
+                                href="<%= item.url %>" 
+                                target="_blank" 
+                                class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition"
+                            >
+                                <span data-i18n="check_result">Check Result</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 4: ADMIT CARDS (100 Items) -->
+        <section id="panel-admitCards" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_admit">Admit Cards</span> (<%= data.categories.admitCards.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-cyan-600 dark:text-cyan-300 font-mono">https://sarkariresult.com.cm/admit-card/</code></p>
+                </div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">100 Hall Tickets</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="admitCardsGrid">
+                <% data.categories.admitCards.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-cyan-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>" 
+                         data-category="admit-cards">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/25" data-i18n="badge_admit">
+                                    Admit Card Available
+                                </span>
+                            </div>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button 
+                                onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" 
+                                class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1.5 transition"
+                            >
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a 
+                                href="<%= item.url %>" 
+                                target="_blank" 
+                                class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition"
+                            >
+                                <span data-i18n="download">Download</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 5: ANSWER KEYS (75 Items) -->
+        <section id="panel-answerKeys" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_answer">Official Answer Keys</span> (<%= data.categories.answerKeys.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-purple-600 dark:text-purple-300 font-mono">https://sarkariresult.com.cm/answer-key/</code></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="answerKeysGrid">
+                <% data.categories.answerKeys.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-purple-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>">
+                        <div class="space-y-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/25" data-i18n="badge_answer">
+                                Official Answer Key
+                            </span>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-purple-600 dark:group-hover:text-purple-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" class="text-xs font-semibold text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a href="<%= item.url %>" target="_blank" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition">
+                                <span data-i18n="view_key">View Key</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 6: ADMISSIONS (17 Items) -->
+        <section id="panel-admissions" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_admissions">Admissions</span> (<%= data.categories.admissions.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-amber-600 dark:text-amber-300 font-mono">https://sarkariresult.com.cm/admission/</code></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="admissionsGrid">
+                <% data.categories.admissions.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-amber-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>">
+                        <div class="space-y-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/25" data-i18n="badge_admission">
+                                Admission Form
+                            </span>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-amber-600 dark:group-hover:text-amber-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" class="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a href="<%= item.url %>" target="_blank" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition">
+                                <span data-i18n="apply">Apply Form</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 7: SYLLABUS (12 Items) -->
+        <section id="panel-syllabus" class="tab-panel hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-display text-slate-900 dark:text-white"><span data-i18n="tab_syllabus">Syllabus Updates</span> (<%= data.categories.syllabus.length %>)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Scraped from <code class="text-rose-600 dark:text-rose-300 font-mono">https://sarkariresult.com.cm/syllabus/</code></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="syllabusGrid">
+                <% data.categories.syllabus.forEach(item => { %>
+                    <div class="item-card group p-5 rounded-2xl bg-white dark:bg-surface-900/80 hover:bg-slate-50 dark:hover:bg-surface-850 border border-slate-200 dark:border-surface-800 hover:border-rose-500/40 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between"
+                         data-title="<%= item.title.toLowerCase() %>">
+                        <div class="space-y-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/25" data-i18n="badge_syllabus">
+                                Exam Pattern & Syllabus
+                            </span>
+                            <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-300 transition leading-snug">
+                                <%= item.title %>
+                            </h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-slate-100 dark:border-surface-800 flex items-center justify-between gap-2">
+                            <button onclick="inspectUrl('<%= encodeURIComponent(item.url) %>', '<%= encodeURIComponent(item.title) %>')" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-eye"></i> <span data-i18n="quick_inspect">Quick Inspect</span>
+                            </button>
+                            <a href="<%= item.url %>" target="_blank" class="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition">
+                                <span data-i18n="download">Download PDF</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- TAB 8: 🔌 3RD PARTY API DEVELOPER INTEGRATION PORTAL -->
+        <section id="panel-api" class="tab-panel hidden space-y-8">
+            <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-surface-900 border border-slate-200 dark:border-surface-800 shadow-xl space-y-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-plug"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white" data-i18n="api_guide_title">
+                            How to Consume This API in Third-Party Web Apps
+                        </h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="api_guide_subtitle">
+                            Complete guide to embedding, querying, and rendering this data in your own websites and applications.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 1: CORS Architecture -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                        <div class="text-brand-600 dark:text-brand-400 text-sm font-bold flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-shield-halved"></i> <span data-i18n="cors_title">1. Zero CORS Blocks</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="cors_desc">
+                            CORS is enabled via Access-Control-Allow-Origin: *. You can call our API directly from client-side JavaScript (browser), mobile apps, React, Vue, Next.js, or backend servers without any CORS proxy or API keys.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                        <div class="text-emerald-600 dark:text-emerald-400 text-sm font-bold flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-gauge-high"></i> <span data-i18n="cache_title">2. Sub-5ms In-Memory Cache</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="cache_desc">
+                            Our server caches responses for 5 minutes. Repeated requests return in under 3 milliseconds. If your client requires live updates, append ?refresh=true.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                        <div class="text-purple-600 dark:text-purple-400 text-sm font-bold flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-layer-group"></i> <span data-i18n="payload_title">3. Universal Payload</span>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400" data-i18n="payload_desc">
+                            The Universal endpoint /api/v1/universal returns all 7 sections simultaneously, eliminating multiple network round-trips.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Available Endpoints Table -->
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-brand-600 dark:text-brand-400"></i> <span data-i18n="available_endpoints">Available REST Endpoints</span>
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-surface-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-100 dark:bg-surface-850 text-slate-600 dark:text-slate-400 uppercase font-mono">
+                                <tr>
+                                    <th class="px-4 py-3" data-i18n="col_category">Category</th>
+                                    <th class="px-4 py-3">HTTP</th>
+                                    <th class="px-4 py-3">Path</th>
+                                    <th class="px-4 py-3" data-i18n="col_copy">Copy URL</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-surface-800 bg-white dark:bg-surface-950/40 font-mono text-slate-700 dark:text-slate-300">
+                                <tr>
+                                    <td class="px-4 py-3 text-brand-600 dark:text-brand-300 font-semibold font-sans">🌟 Universal (All Sections)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/universal</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/universal')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">💼 Latest Jobs (100)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/latest-jobs</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/latest-jobs')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">🏆 Results (100)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/result</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/result')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">🎟️ Admit Cards (100)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/admit-card</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/admit-card')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">⚡ Answer Keys (75)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/answer-key</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/answer-key')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">🎓 Admissions (17)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/admission</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/admission')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-sans">📖 Syllabus (12)</td>
+                                    <td class="px-4 py-3 text-emerald-600 dark:text-emerald-400 font-bold">GET</td>
+                                    <td class="px-4 py-3">/api/v1/syllabus</td>
+                                    <td class="px-4 py-3">
+                                        <button onclick="copyToClipboard('<%= baseUrl %>/api/v1/syllabus')" class="px-2.5 py-1 bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-slate-700 dark:text-slate-300 rounded text-[11px] transition" data-i18n="copy">
+                                            Copy
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Step 3: Copy-Paste Code Snippets -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-code text-brand-600 dark:text-brand-400"></i> <span data-i18n="code_examples">Code Examples for Third-Party Integration</span>
+                        </h3>
+                        <div class="flex gap-2">
+                            <button onclick="showCodeSnippet('js')" id="btn-snippet-js" class="px-3 py-1 text-xs rounded-lg bg-brand-600 text-white font-medium">JavaScript</button>
+                            <button onclick="showCodeSnippet('react')" id="btn-snippet-react" class="px-3 py-1 text-xs rounded-lg bg-slate-200 dark:bg-surface-800 text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white">React.js</button>
+                            <button onclick="showCodeSnippet('html')" id="btn-snippet-html" class="px-3 py-1 text-xs rounded-lg bg-slate-200 dark:bg-surface-800 text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white">Standalone HTML</button>
+                            <button onclick="showCodeSnippet('python')" id="btn-snippet-python" class="px-3 py-1 text-xs rounded-lg bg-slate-200 dark:bg-surface-800 text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white">Python</button>
+                            <button onclick="showCodeSnippet('curl')" id="btn-snippet-curl" class="px-3 py-1 text-xs rounded-lg bg-slate-200 dark:bg-surface-800 text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white">cURL</button>
+                        </div>
+                    </div>
+
+                    <!-- Code Snippet: Vanilla JS -->
+                    <div id="snippet-js" class="code-snippet-box relative rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto shadow-inner">
+                        <button onclick="copyCode('code-block-js')" class="absolute top-3 right-3 px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]" data-i18n="copy">Copy</button>
+                        <pre id="code-block-js"><code>// Vanilla JavaScript (Browser or Node.js)
+async function fetchGovNotifications() {
+  const response = await fetch("<%= baseUrl %>/api/v1/universal");
+  const json = await response.json();
+  
+  console.log("Summary:", json.summary);
+  console.log("100 Latest Jobs:", json.categories.latestJobs);
+  
+  // Render into your webpage
+  json.categories.latestJobs.forEach(job => {
+    console.log(`${job.title} | Deadline: ${job.lastDate || 'N/A'}`);
+  });
+}
+
+fetchGovNotifications();</code></pre>
+                    </div>
+
+                    <!-- Code Snippet: React.js -->
+                    <div id="snippet-react" class="code-snippet-box hidden relative rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto shadow-inner">
+                        <button onclick="copyCode('code-block-react')" class="absolute top-3 right-3 px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]" data-i18n="copy">Copy</button>
+                        <pre id="code-block-react"><code>// React Component (Next.js / Vite / CRA)
+import React, { useEffect, useState } from 'react';
+
+export default function JobsWidget() {
+  const [jobs, setJobs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('<%= baseUrl %>/api/v1/latest-jobs')
+      .then(res => res.json())
+      .then(data => {
+        setJobs(data.data || []);
+        setLoading(false);
+      })
+      .catch(err => console.error("Error fetching jobs:", err));
+  }, []);
+
+  if (loading) return &lt;div&gt;Loading 100+ latest jobs...&lt;/div&gt;;
+
+  return (
+    &lt;div className="jobs-container"&gt;
+      &lt;h2&gt;Live Jobs ({jobs.length})&lt;/h2&gt;
+      &lt;ul&gt;
+        {jobs.map((job, idx) => (
+          &lt;li key={idx}&gt;
+            &lt;a href={job.url} target="_blank" rel="noreferrer"&gt;{job.title}&lt;/a&gt;
+            {job.lastDate &amp;&amp; &lt;span&gt; — Last Date: {job.lastDate}&lt;/span&gt;}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                    </div>
+
+                    <!-- Code Snippet: Standalone HTML File -->
+                    <div id="snippet-html" class="code-snippet-box hidden relative rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto shadow-inner">
+                        <button onclick="copyCode('code-block-html')" class="absolute top-3 right-3 px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]" data-i18n="copy">Copy</button>
+                        <pre id="code-block-html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;The Sharaigg Company - Career Widget&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+    .job-item { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+    .badge { background: #e0e7ff; color: #4338ca; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;The Sharaigg Company - Live Jobs&lt;/h1&gt;
+  &lt;div id="jobList"&gt;Fetching live data...&lt;/div&gt;
+
+  &lt;script&gt;
+    fetch('<%= baseUrl %>/api/v1/latest-jobs')
+      .then(res =&gt; res.json())
+      .then(result =&gt; {
+        const container = document.getElementById('jobList');
+        container.innerHTML = result.data.map(item =&gt; `
+          &lt;div class="job-item"&gt;
+            &lt;a href="${item.url}" target="_blank" style="font-weight: bold; text-decoration: none; color: #1e293b;"&gt;${item.title}&lt;/a&gt;
+            ${item.lastDate ? `&lt;span class="badge"&gt;Deadline: ${item.lastDate}&lt;/span&gt;` : ''}
+          &lt;/div&gt;
+        `).join('');
+      });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                    </div>
+
+                    <!-- Code Snippet: Python -->
+                    <div id="snippet-python" class="code-snippet-box hidden relative rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto shadow-inner">
+                        <button onclick="copyCode('code-block-python')" class="absolute top-3 right-3 px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]" data-i18n="copy">Copy</button>
+                        <pre id="code-block-python"><code>import requests
+
+URL = "<%= baseUrl %>/api/v1/universal"
+response = requests.get(URL)
+data = response.json()
+
+print(f"Total items scraped: {data['summary']['totalItemsCount']}")
+for job in data['categories']['latestJobs'][:5]:
+    print(f"- {job['title']} (Deadline: {job.get('lastDate', 'N/A')})")</code></pre>
+                    </div>
+
+                    <!-- Code Snippet: cURL -->
+                    <div id="snippet-curl" class="code-snippet-box hidden relative rounded-2xl bg-slate-900 p-4 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto shadow-inner">
+                        <button onclick="copyCode('code-block-curl')" class="absolute top-3 right-3 px-2 py-1 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]" data-i18n="copy">Copy</button>
+                        <pre id="code-block-curl"><code># Fetch Universal payload (all categories)
+curl -s "<%= baseUrl %>/api/v1/universal"
+
+# Bypass in-memory cache and fetch fresh scrape
+curl -s "<%= baseUrl %>/api/v1/universal?refresh=true"
+
+# Fetch 100 Latest Jobs only
+curl -s "<%= baseUrl %>/api/v1/latest-jobs"</code></pre>
+                    </div>
+                </div>
+
+                <!-- Step 4: Live Interactive API Playground -->
+                <div class="space-y-4 pt-6 border-t border-slate-200 dark:border-surface-800">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-play text-emerald-600 dark:text-emerald-400"></i> <span data-i18n="live_playground">Interactive Live API Playground</span>
+                        </h3>
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="status">Status:</span>
+                            <span id="playStatus" class="font-mono font-bold text-emerald-600 dark:text-emerald-400">READY</span>
+                            <span class="text-slate-400 dark:text-slate-500">•</span>
+                            <span class="text-slate-500 dark:text-slate-400" data-i18n="latency">Latency:</span>
+                            <span id="playLatency" class="font-mono text-slate-700 dark:text-slate-200">-- ms</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <div class="flex-1 flex rounded-xl bg-slate-100 dark:bg-surface-950 border border-slate-300 dark:border-surface-700/80 overflow-hidden font-mono text-xs">
+                            <span class="px-3.5 py-3 bg-slate-200 dark:bg-surface-800 text-emerald-600 dark:text-emerald-400 font-bold">GET</span>
+                            <input 
+                                type="text" 
+                                id="apiPlayUrl" 
+                                value="/api/v1/universal" 
+                                class="flex-1 px-3 py-3 bg-transparent text-slate-900 dark:text-slate-200 outline-none"
+                            />
+                        </div>
+                        <button 
+                            onclick="executeApiPlayground()" 
+                            id="btnRunPlayground"
+                            class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20 active:scale-95"
+                        >
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-i18n="send_request">Send Request</span>
+                        </button>
+                    </div>
+
+                    <!-- JSON Response Preview Window -->
+                    <div class="relative rounded-2xl bg-slate-900 border border-slate-800 p-4">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-xs text-slate-400 font-mono">
+                            <span data-i18n="response_payload">Response Payload (JSON)</span>
+                            <button onclick="copyCode('apiPlayResponse')" class="hover:text-white transition" data-i18n="copy_json">Copy JSON</button>
+                        </div>
+                        <pre id="apiPlayResponse" class="font-mono text-xs text-emerald-300 max-h-96 overflow-y-auto leading-relaxed select-all">Click "Send Request" to test live response payload...</pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. Quick Detail Viewer Modal (Slide-Over / Dialog) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeDetailModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Content Container -->
+        <div class="relative max-w-3xl w-full mx-auto my-8 sm:my-12 px-4">
+            <div class="bg-white dark:bg-surface-900 border border-slate-200 dark:border-surface-700 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+                
+                <!-- Modal Header -->
+                <div class="px-6 py-5 bg-slate-100 dark:bg-surface-850 border-b border-slate-200 dark:border-surface-700 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                            <i class="fa-solid fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400 font-mono" data-i18n="modal_subtitle">
+                                The Sharaigg Company Scraper Inspector
+                            </span>
+                            <h3 id="modalTitle" class="text-base font-bold text-slate-900 dark:text-white leading-tight line-clamp-1">Loading Post...</h3>
+                        </div>
+                    </div>
+                    <button onclick="closeDetailModal()" class="w-8 h-8 rounded-lg bg-slate-200 dark:bg-surface-800 hover:bg-slate-300 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Dynamic AJAX Content) -->
+                <div id="modalBody" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700 dark:text-slate-300">
+                    <!-- Loading Skeleton -->
+                    <div class="space-y-4 animate-pulse">
+                        <div class="h-4 bg-slate-200 dark:bg-surface-800 rounded w-3/4"></div>
+                        <div class="h-20 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="h-24 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                            <div class="h-24 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-6 py-4 bg-slate-100 dark:bg-surface-850 border-t border-slate-200 dark:border-surface-700 flex items-center justify-between gap-3 text-xs">
+                    <span id="modalSourceUrlText" class="text-slate-500 dark:text-slate-400 font-mono truncate max-w-xs sm:max-w-md"></span>
+                    <a id="modalExternalLink" href="#" target="_blank" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-medium flex items-center gap-2 transition flex-shrink-0">
+                        <span data-i18n="open_source">Open Source</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Toast Feedback Element -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none px-4 py-3 rounded-2xl bg-white dark:bg-surface-850 border border-brand-500/40 text-slate-900 dark:text-white text-xs font-medium shadow-2xl flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
+        <span id="toastMsg">Action completed successfully</span>
+    </div>
+
+    <!-- 9. Global Interactive Scripts: Theme, Translation & Functionality -->
+    <script>
+        // Comprehensive Bilingual Translation Dictionary (English <-> Hindi)
+        const translations = {
+            en: {
+                brand_name: "The Sharaigg Company",
+                brand_subtitle: "Official Government Career & Universal Scraper Platform",
+                search_placeholder: "Search jobs, results, admit cards, or exams (e.g. RRB, BPSC, TGT)...",
+                search_placeholder_mobile: "Search 400+ notifications...",
+                live_refresh: "Live Refresh",
+                api_guide_btn: "3rd Party API",
+                active_feeds_live: "<%= data.summary.totalItemsCount %>+ Active Notifications Live",
+                last_synced: "Last Synced:",
+                hero_title: "The Sharaigg Company - Government Career Hub",
+                hero_desc: "Official centralized feed for Latest Jobs, Exam Results, Admit Cards, Answer Keys, Admissions, and Syllabus from verified government recruitment portals.",
+                total_items: "Total Items",
+                categories: "Categories",
+                cache_state: "Cache State",
+                tab_universal: "Universal Feed",
+                tab_jobs: "Latest Jobs",
+                tab_results: "Results",
+                tab_admit: "Admit Cards",
+                tab_answer: "Answer Keys",
+                tab_admissions: "Admissions",
+                tab_syllabus: "Syllabus",
+                api_guide_tab: "3rd Party API Guide",
+                trending_banner: "Trending Vacancies & Hot Updates",
+                homepage_overview: "Homepage Overview",
+                homepage_desc: "Official section breakdown directly scraped from root portal",
+                deep_listings_title: "Full Deep Listings (100+ items each)",
+                deep_listings_desc: "Scraped from dedicated category pages with parsed Last Dates",
+                badge_job: "Latest Job",
+                badge_result: "Declared Result",
+                badge_admit: "Admit Card Available",
+                badge_answer: "Official Answer Key",
+                badge_admission: "Admission Form",
+                badge_syllabus: "Exam Pattern & Syllabus",
+                quick_inspect: "Quick Inspect",
+                apply: "Apply",
+                check_result: "Check Result",
+                download: "Download",
+                view_key: "View Key",
+                view_all: "View All (100) →",
+                showing_matches: "Showing results matching:",
+                matches: "matches",
+                clear_search: "Clear Search",
+                api_guide_title: "How to Consume This API in Third-Party Web Apps",
+                api_guide_subtitle: "Complete guide to embedding, querying, and rendering this data in your own websites and applications.",
+                cors_title: "1. Zero CORS Blocks",
+                cors_desc: "CORS is enabled via Access-Control-Allow-Origin: *. You can call our API directly from client-side JavaScript (browser), mobile apps, React, Vue, Next.js, or backend servers without any CORS proxy or API keys.",
+                cache_title: "2. Sub-5ms In-Memory Cache",
+                cache_desc: "Our server caches responses for 5 minutes. Repeated requests return in under 3 milliseconds. If your client requires live updates, append ?refresh=true.",
+                payload_title: "3. Universal Payload",
+                payload_desc: "The Universal endpoint /api/v1/universal returns all 7 sections simultaneously, eliminating multiple network round-trips.",
+                available_endpoints: "Available REST Endpoints",
+                col_category: "Category",
+                col_copy: "Copy URL",
+                copy: "Copy",
+                code_examples: "Code Examples for Third-Party Integration",
+                live_playground: "Interactive Live API Playground",
+                status: "Status:",
+                latency: "Latency:",
+                send_request: "Send Request",
+                response_payload: "Response Payload (JSON)",
+                copy_json: "Copy JSON",
+                modal_subtitle: "The Sharaigg Company Scraper Inspector",
+                open_source: "Open Source",
+            },
+            hi: {
+                brand_name: "The Sharaigg Company",
+                brand_subtitle: "आधिकारिक सरकारी नौकरी एवं यूनिवर्सल स्क्रैपर प्लेटफॉर्म",
+                search_placeholder: "नौकरियां, परिणाम, प्रवेश पत्र या परीक्षाएं खोजें (उदा. RRB, BPSC, TGT)...",
+                search_placeholder_mobile: "400+ सूचनाएं खोजें...",
+                live_refresh: "लाइव रीफ्रेश",
+                api_guide_btn: "थर्ड पार्टी एपीआई",
+                active_feeds_live: "<%= data.summary.totalItemsCount %>+ सक्रिय सरकारी सूचनाएं लाइव",
+                last_synced: "अंतिम सिंक:",
+                hero_title: "The Sharaigg Company - सरकारी भर्ती एवं परिणाम हब",
+                hero_desc: "नवीनतम नौकरियों, परीक्षा परिणामों, प्रवेश पत्रों, उत्तर कुंजियों, प्रवेश और पाठ्यक्रम के लिए आधिकारिक केंद्रीकृत सूचना फ़ीड।",
+                total_items: "कुल सूचनाएं",
+                categories: "श्रेणियां",
+                cache_state: "कैश स्थिति",
+                tab_universal: "यूनिवर्सल फ़ीड",
+                tab_jobs: "नवीनतम नौकरियां",
+                tab_results: "परीक्षा परिणाम",
+                tab_admit: "प्रवेश पत्र (एडमिट कार्ड)",
+                tab_answer: "उत्तर कुंजी (आंसर की)",
+                tab_admissions: "प्रवेश सूचना (एडमिशन)",
+                tab_syllabus: "पाठ्यक्रम (सिलेबस)",
+                api_guide_tab: "थर्ड पार्टी एपीआई गाइड",
+                trending_banner: "ट्रेंडिंग भर्तियां एवं मुख्य अपडेट",
+                homepage_overview: "होमपेज अवलोकन",
+                homepage_desc: "आधिकारिक पोर्टल से सीधे संकलित सभी 9 प्रमुख श्रेणियां",
+                deep_listings_title: "विस्तृत संपूर्ण सूची (प्रत्येक में 100+ प्रविष्टियां)",
+                deep_listings_desc: "समर्पित श्रेणी पृष्ठों से स्क्रैप की गई नवीनतम अंतिम तिथियों सहित",
+                badge_job: "नवीनतम नौकरी",
+                badge_result: "घोषित परिणाम",
+                badge_admit: "एडमिट कार्ड उपलब्ध",
+                badge_answer: "उत्तर कुंजी उपलब्ध",
+                badge_admission: "प्रवेश फॉर्म",
+                badge_syllabus: "परीक्षा पैटर्न व सिलेबस",
+                quick_inspect: "त्वरित विवरण",
+                apply: "आवेदन करें",
+                check_result: "परिणाम देखें",
+                download: "डाउनलोड करें",
+                view_key: "कुंजी देखें",
+                view_all: "सभी देखें (100) →",
+                showing_matches: "खोज परिणाम:",
+                matches: "परिणाम मिले",
+                clear_search: "खोज साफ़ करें",
+                api_guide_title: "थर्ड-पार्टी ऐप्स में इस एपीआई का उपयोग कैसे करें",
+                api_guide_subtitle: "अपनी वेबसाइटों और ऐप्स में इस डेटा को एम्बेड करने, क्वेरी करने और प्रदर्शित करने की पूरी गाइड।",
+                cors_title: "1. शून्य CORS रुकावट",
+                cors_desc: "CORS (Access-Control-Allow-Origin: *) पूरी तरह सक्रिय है। आप ब्राउज़र जावास्क्रिप्ट, मोबाइल ऐप, रिएक्ट, व्यू या नेक्स्ट.जेएस से बिना किसी प्रॉक्सी के सीधे कॉल कर सकते हैं।",
+                cache_title: "2. अल्ट्रा-फ़ास्ट 3ms इन-मेमोरी कैश",
+                cache_desc: "हमारा सर्वर 5 मिनट के लिए डेटा कैश रखता है। अनुरोध 3 मिलीसेकंड के भीतर उत्तर देते हैं। ताज़ा डेटा के लिए ?refresh=true लगाएं।",
+                payload_title: "3. संपूर्ण यूनिवर्सल पेलोड",
+                payload_desc: "/api/v1/universal एंडपॉइंट एक साथ सभी 7 खंडों का डेटा प्रदान करता है, जिससे कई नेटवर्क अनुरोधों की बचत होती है।",
+                available_endpoints: "उपलब्ध रेस्ट एपीआई एंडपॉइंट्स",
+                col_category: "श्रेणी",
+                col_copy: "यूआरएल कॉपी",
+                copy: "कॉपी",
+                code_examples: "थर्ड-पार्टी एकीकरण के लिए कोड उदाहरण",
+                live_playground: "लाइव इंटरएक्टिव एपीआई टेस्ट प्लेग्राउंड",
+                status: "स्थिति:",
+                latency: "विलंबता:",
+                send_request: "रिक्वेस्ट भेजें",
+                response_payload: "रिस्पॉन्स पेलोड (JSON)",
+                copy_json: "JSON कॉपी करें",
+                modal_subtitle: "The Sharaigg Company स्क्रैपर विवरण",
+                open_source: "मूल स्रोत खोलें",
+            }
+        };
+
+        let currentLang = localStorage.getItem("sharaigg_lang") || "en";
+        let currentTheme = localStorage.getItem("sharaigg_theme") || "dark";
+
+        // Theme Toggle Handler
+        function applyTheme(theme) {
+            currentTheme = theme;
+            localStorage.setItem("sharaigg_theme", theme);
+            const html = document.documentElement;
+            const icon = document.getElementById("themeIcon");
+
+            if (theme === "dark") {
+                html.classList.add("dark");
+                if (icon) {
+                    icon.className = "fa-solid fa-sun text-amber-400 text-sm";
+                }
+            } else {
+                html.classList.remove("dark");
+                if (icon) {
+                    icon.className = "fa-solid fa-moon text-indigo-600 text-sm";
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const nextTheme = currentTheme === "dark" ? "light" : "dark";
+            applyTheme(nextTheme);
+            showToast(nextTheme === "dark" ? "Switched to Dark Theme" : "Switched to Light Theme");
+        }
+
+        // Language Toggle Handler
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem("sharaigg_lang", lang);
+            const dict = translations[lang] || translations.en;
+            const label = document.getElementById("langLabel");
+            if (label) {
+                label.textContent = lang === "hi" ? "हिन्दी | EN" : "EN | हिन्दी";
+            }
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+        }
+
+        function toggleLanguage() {
+            const nextLang = currentLang === "en" ? "hi" : "en";
+            applyLanguage(nextLang);
+            showToast(nextLang === "hi" ? "भाषा बदलकर हिन्दी की गई" : "Language switched to English");
+        }
+
+        // Tab Switcher
+        function switchTab(tabKey) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+
+            const targetBtn = document.getElementById(`tab-${tabKey}`);
+            const targetPanel = document.getElementById(`panel-${tabKey}`);
+
+            if (targetBtn && targetPanel) {
+                targetBtn.classList.add('active');
+                targetPanel.classList.remove('hidden');
+            }
+
+            const url = new URL(window.location);
+            url.searchParams.set('tab', tabKey);
+            window.history.replaceState({}, '', url);
+        }
+
+        // Live Search Filter
+        function setupSearch() {
+            const input = document.getElementById('globalSearchInput');
+            const mobileInput = document.getElementById('mobileSearchInput');
+
+            const handleSearch = (e) => {
+                const query = e.target.value.trim().toLowerCase();
+                if (mobileInput && e.target !== mobileInput) mobileInput.value = e.target.value;
+                if (input && e.target !== input) input.value = e.target.value;
+
+                const feedbackBar = document.getElementById('searchFeedbackBar');
+                const querySpan = document.getElementById('activeSearchQuery');
+                const countSpan = document.getElementById('searchResultsCount');
+
+                const cards = document.querySelectorAll('.item-card');
+                let matches = 0;
+
+                if (!query) {
+                    cards.forEach(card => card.style.display = '');
+                    if (feedbackBar) feedbackBar.classList.add('hidden');
+                    return;
+                }
+
+                cards.forEach(card => {
+                    const title = card.getAttribute('data-title') || '';
+                    const date = card.getAttribute('data-date') || '';
+                    if (title.includes(query) || date.includes(query)) {
+                        card.style.display = '';
+                        matches++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (feedbackBar) {
+                    feedbackBar.classList.remove('hidden');
+                    feedbackBar.classList.add('flex');
+                    querySpan.textContent = query;
+                    countSpan.textContent = matches;
+                }
+            };
+
+            if (input) input.addEventListener('input', handleSearch);
+            if (mobileInput) mobileInput.addEventListener('input', handleSearch);
+
+            window.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    if (input) {
+                        input.focus();
+                        input.select();
+                    }
+                }
+            });
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('globalSearchInput');
+            const mobileInput = document.getElementById('mobileSearchInput');
+            if (input) input.value = '';
+            if (mobileInput) mobileInput.value = '';
+            document.querySelectorAll('.item-card').forEach(card => card.style.display = '');
+            const feedbackBar = document.getElementById('searchFeedbackBar');
+            if (feedbackBar) feedbackBar.classList.add('hidden');
+        }
+
+        // Quick Inspect Modal via /api/v1/scrape/url
+        async function inspectUrl(encodedUrl, encodedTitle) {
+            const url = decodeURIComponent(encodedUrl);
+            const title = decodeURIComponent(encodedTitle);
+
+            const modal = document.getElementById('detailModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            const modalSource = document.getElementById('modalSourceUrlText');
+            const modalExternal = document.getElementById('modalExternalLink');
+
+            modalTitle.textContent = title;
+            modalSource.textContent = url;
+            modalExternal.href = url;
+            modal.classList.remove('hidden');
+
+            // Render skeleton
+            modalBody.innerHTML = `
+                <div class="space-y-4 animate-pulse">
+                    <div class="h-4 bg-slate-200 dark:bg-surface-800 rounded w-3/4"></div>
+                    <div class="h-20 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="h-24 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                        <div class="h-24 bg-slate-200 dark:bg-surface-800 rounded-2xl"></div>
+                    </div>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`/api/v1/scrape/url?url=${encodeURIComponent(url)}&title=${encodeURIComponent(title)}`);
+                const resJson = await response.json();
+
+                if (!resJson.success) {
+                    throw new Error(resJson.error || "Failed to parse post details");
+                }
+
+                const d = resJson.data;
+
+                let datesHtml = (d.importantDates && d.importantDates.length) 
+                    ? d.importantDates.map(i => `<li class="flex justify-between py-1 border-b border-slate-100 dark:border-surface-800 text-xs"><span class="text-slate-500 dark:text-slate-400">${i.label}</span><span class="font-semibold text-slate-800 dark:text-slate-200">${i.value || 'Yes'}</span></li>`).join('')
+                    : '<li class="text-xs text-slate-400">No specific dates listed</li>';
+
+                let feeHtml = (d.applicationFee && d.applicationFee.length)
+                    ? d.applicationFee.map(i => `<li class="flex justify-between py-1 border-b border-slate-100 dark:border-surface-800 text-xs"><span class="text-slate-500 dark:text-slate-400">${i.label}</span><span class="font-semibold text-emerald-600 dark:text-emerald-400">${i.value || ''}</span></li>`).join('')
+                    : '<li class="text-xs text-slate-400">Fee details not listed</li>';
+
+                let linksHtml = (d.importantLinks && d.importantLinks.length)
+                    ? d.importantLinks.map(l => `<a href="${l.url}" target="_blank" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-surface-800 hover:bg-slate-200 dark:hover:bg-surface-700 text-xs font-semibold text-brand-600 dark:text-brand-300 flex items-center justify-between transition"><span>${l.label}</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a>`).join('')
+                    : '<p class="text-xs text-slate-400">No direct action links</p>';
+
+                modalBody.innerHTML = `
+                    <div class="space-y-5">
+                        ${d.shortInfo ? `
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                                <span class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 font-mono">Overview</span>
+                                <p class="text-xs text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">${d.shortInfo}</p>
+                            </div>
+                        ` : ''}
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                                <span class="text-xs font-bold uppercase text-brand-600 dark:text-brand-400 font-mono flex items-center gap-1.5 mb-2">
+                                    <i class="fa-regular fa-calendar-check"></i> Important Dates
+                                </span>
+                                <ul>${datesHtml}</ul>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-surface-950/60 border border-slate-200 dark:border-surface-800">
+                                <span class="text-xs font-bold uppercase text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5 mb-2">
+                                    <i class="fa-solid fa-money-bill-wave"></i> Application Fee
+                                </span>
+                                <ul>${feeHtml}</ul>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <span class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400 font-mono">Direct Action Links</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${linksHtml}</div>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                modalBody.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs">
+                        Failed to fetch deep details: ${err.message}. You can view the post directly via the source link.
+                    </div>
+                `;
+            }
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        // Code Snippet Tab Switcher
+        function showCodeSnippet(lang) {
+            document.querySelectorAll('.code-snippet-box').forEach(b => b.classList.add('hidden'));
+            const target = document.getElementById(`snippet-${lang}`);
+            if (target) target.classList.remove('hidden');
+
+            ['js', 'react', 'html', 'python', 'curl'].forEach(l => {
+                const btn = document.getElementById(`btn-snippet-${l}`);
+                if (btn) {
+                    if (l === lang) {
+                        btn.className = 'px-3 py-1 text-xs rounded-lg bg-brand-600 text-white font-medium';
+                    } else {
+                        btn.className = 'px-3 py-1 text-xs rounded-lg bg-slate-200 dark:bg-surface-800 text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white';
+                    }
+                }
+            });
+        }
+
+        // Live API Playground Executor
+        async function executeApiPlayground() {
+            const input = document.getElementById('apiPlayUrl');
+            const resPre = document.getElementById('apiPlayResponse');
+            const statusSpan = document.getElementById('playStatus');
+            const latencySpan = document.getElementById('playLatency');
+            const btn = document.getElementById('btnRunPlayground');
+
+            const url = input.value.trim();
+            statusSpan.textContent = 'FETCHING...';
+            statusSpan.className = 'font-mono font-bold text-amber-500';
+            btn.disabled = true;
+
+            const t0 = performance.now();
+            try {
+                const res = await fetch(url);
+                const t1 = performance.now();
+                const latency = Math.round(t1 - t0);
+
+                latencySpan.textContent = `${latency} ms`;
+                statusSpan.textContent = `${res.status} ${res.statusText}`;
+                statusSpan.className = res.ok ? 'font-mono font-bold text-emerald-500' : 'font-mono font-bold text-rose-500';
+
+                const json = await res.json();
+                resPre.textContent = JSON.stringify(json, null, 2);
+                showToast(`API Response received in ${latency}ms`);
+            } catch (err) {
+                statusSpan.textContent = 'ERROR';
+                statusSpan.className = 'font-mono font-bold text-rose-500';
+                resPre.textContent = `Error: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            showToast("Endpoint URL copied to clipboard!");
+        }
+
+        function copyCode(elementId) {
+            const el = document.getElementById(elementId);
+            if (el) {
+                navigator.clipboard.writeText(el.innerText);
+                showToast("Code snippet copied to clipboard!");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Initialize on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            setupSearch();
+            applyTheme(currentTheme);
+            applyLanguage(currentLang);
+            
+            const params = new URLSearchParams(window.location.search);
+            const tab = params.get('tab');
+            if (tab) {
+                switchTab(tab);
+            }
+        });
+    </script>
+
+</body>
+</html>

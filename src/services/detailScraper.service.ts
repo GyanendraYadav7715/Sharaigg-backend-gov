@@ -45,6 +45,11 @@ const UNWANTED_TEXT_KEYWORDS = [
     "contact us",
     "candidates are advised to confirm",
     "छात्रो से ये अनुरोध किया जाता है",
+    "interested candidates who wish to apply",
+    "use the click here link",
+    "visit the official website",
+    "make sure to complete the application",
+    "provides age relaxation",
 ];
 
 const isUnwantedLink = (label: string, url: string): boolean => {

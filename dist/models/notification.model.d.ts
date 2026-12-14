@@ -1,5 +1,5 @@
 import mongoose, { Document } from "mongoose";
-export type NotificationCategory = "job" | "admit-card" | "result" | "answer-key";
+export type NotificationCategory = "job" | "admit-card" | "result" | "answer-key" | "admission" | "syllabus" | "document" | "other";
 export interface IImportantLink {
     label: string;
     url: string;

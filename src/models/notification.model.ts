@@ -1,6 +1,14 @@
 import mongoose, { Schema, Document } from "mongoose";
 
-export type NotificationCategory = "job" | "admit-card" | "result" | "answer-key";
+export type NotificationCategory =
+    | "job"
+    | "admit-card"
+    | "result"
+    | "answer-key"
+    | "admission"
+    | "syllabus"
+    | "document"
+    | "other";
 
 export interface IImportantLink {
     label: string;
@@ -45,7 +53,16 @@ const NotificationSchema: Schema = new Schema(
         category: {
             type: String,
             required: true,
-            enum: ["job", "admit-card", "result", "answer-key"],
+            enum: [
+                "job",
+                "admit-card",
+                "result",
+                "answer-key",
+                "admission",
+                "syllabus",
+                "document",
+                "other",
+            ],
             index: true,
         },
         postDate: {
